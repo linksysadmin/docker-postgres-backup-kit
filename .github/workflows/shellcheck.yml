@@ -1,0 +1,18 @@
+---
+name: shellcheck
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: ShellCheck
+        run: >
+          docker run --rm -v "$PWD:/mnt" -w /mnt koalaman/shellcheck:stable
+          -x scripts/backup-db.sh scripts/restore-rehearsal.sh scripts/watchdog.sh lib/common.sh

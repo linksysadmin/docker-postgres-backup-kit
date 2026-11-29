@@ -1,0 +1,13 @@
+# /etc/cron.d/backup-kit
+# The file must belong to root:root with mode 644, otherwise cron silently ignores it.
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Daily dump at 03:05, offsite copy included
+5 3 * * *   root /opt/backup-kit/scripts/backup-db.sh
+
+# Restore rehearsal on the 1st of every month at 03:30
+30 3 1 * *  root /opt/backup-kit/scripts/restore-rehearsal.sh
+
+# Watchdog every 5 minutes
+*/5 * * * * root /opt/backup-kit/scripts/watchdog.sh

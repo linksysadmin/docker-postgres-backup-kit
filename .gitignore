@@ -1,0 +1,12 @@
+# local demo output
+demo/
+
+# real configs and secrets
+*.env
+!example/backup.env
+*.asc
+*.gpg
+
+# dumps
+*.dump
+*.sent
